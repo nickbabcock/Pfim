@@ -51,6 +51,29 @@ namespace Pfim
             return DecodeTarga(str, config, header);
         }
 
+        internal static byte[] FlipHorizontally(byte[] data, TargaHeader header)
+        {
+            int stride = Util.Stride(header.Width, header.PixelDepthBits);
+            int bytesPerPixel = header.PixelDepthBytes;
+            for (int row = 0; row < header.Height; row++)
+            {
+                int left = row * stride;
+                int right = left + (header.Width - 1) * bytesPerPixel;
+                while (left < right)
+                {
+                    for (int i = 0; i < bytesPerPixel; i++)
+                    {
+                        byte value = data[left + i];
+                        data[left + i] = data[right + i];
+                        data[right + i] = value;
+                    }
+                    left += bytesPerPixel;
+                    right -= bytesPerPixel;
+                }
+            }
+            return data;
+        }
+
         private static Targa DecodeTarga(Stream str, PfimConfig config, TargaHeader header)
         {
             var targa = (header.IsCompressed)

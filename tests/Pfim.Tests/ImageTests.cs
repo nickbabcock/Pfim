@@ -51,7 +51,7 @@ namespace Pfim.Tests
         [InlineData("rgb24_top_left_colormap.tga", 4481644023605488430, ImageFormat.Rgb24)]
         [InlineData("rgb32_top_left_rle_colormap.tga", 6150529532866763254, ImageFormat.Rgba32)]
         [InlineData("tiny-rect.tga", 15893696507487264754, ImageFormat.Rgba32)]
-        [InlineData("true-24-bottom-right.tga", 1846039879287405346, ImageFormat.Rgb24)]
+        [InlineData("true-24-bottom-right.tga", 8962823358783098696, ImageFormat.Rgb24)]
         [InlineData("true-24-large.tga", 17691484392545185647, ImageFormat.Rgb24)]
         [InlineData("true-24-rle.tga", 2765099695482911150, ImageFormat.Rgb24)]
         [InlineData("true-24.tga", 17372466815898695035, ImageFormat.Rgb24)]

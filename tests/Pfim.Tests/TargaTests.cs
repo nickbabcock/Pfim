@@ -7,6 +7,30 @@ namespace Pfim.Tests
 {
     public class TargaTests
     {
+        [Theory]
+        [InlineData(0x10, false)]
+        [InlineData(0x30, false)]
+        [InlineData(0x10, true)]
+        [InlineData(0x30, true)]
+        public void DecodeRightOriginRows(byte descriptor, bool compressed)
+        {
+            using var stream = new MemoryStream();
+            byte[] fileHeader = { 0, 0, (byte)(compressed ? 10 : 2), 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 2, 0, 24, descriptor };
+            stream.Write(fileHeader, 0, fileHeader.Length);
+            byte[] pixels = compressed
+                ? new byte[] { 0x81, 1, 2, 3, 0, 4, 5, 6, 0x81, 7, 8, 9, 0, 10, 11, 12 }
+                : new byte[] { 1, 2, 3, 1, 2, 3, 4, 5, 6, 7, 8, 9, 7, 8, 9, 10, 11, 12 };
+            stream.Write(pixels, 0, pixels.Length);
+            stream.Position = 0;
+
+            using var image = Pfimage.FromStream(stream);
+            byte[] firstRow = { 4, 5, 6, 1, 2, 3, 1, 2, 3, 0, 0, 0 };
+            byte[] secondRow = { 10, 11, 12, 7, 8, 9, 7, 8, 9, 0, 0, 0 };
+            int firstOffset = descriptor == 0x30 ? 0 : image.Stride;
+            Assert.Equal(firstRow, image.Data.AsSpan(firstOffset, image.Stride).ToArray());
+            Assert.Equal(secondRow, image.Data.AsSpan(image.Stride - firstOffset, image.Stride).ToArray());
+        }
+
         [Fact]
         public void ParseTargaTrue24SingleColor()
         {

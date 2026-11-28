@@ -152,12 +152,12 @@ namespace Pfim
 
         public byte[] BottomRight(Stream str, TargaHeader header, PfimConfig config)
         {
-            return BottomLeft(str, header, config);
+            return Targa.FlipHorizontally(BottomLeft(str, header, config), header);
         }
 
         public byte[] TopRight(Stream str, TargaHeader header, PfimConfig config)
         {
-            return BottomLeft(str, header, config);
+            return Targa.FlipHorizontally(TopLeft(str, header, config), header);
         }
 
         public byte[] TopLeft(Stream str, TargaHeader header, PfimConfig config)
@@ -165,7 +165,6 @@ namespace Pfim
             var stride = Util.Stride(header.Width, header.PixelDepthBits);
             var data = config.Allocator.Rent(header.Height * stride);
 
-            int dataIndex = 0;
             int bytesPerPixel = header.PixelDepthBytes;
             int fileBufferIndex = 0;
 
@@ -185,6 +184,7 @@ namespace Pfim
             {
                 for (int i = 0; i < header.Height; i++)
                 {
+                    int dataIndex = i * stride;
                     int colIndex = 0;
                     do
                     {

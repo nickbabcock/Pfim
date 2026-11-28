@@ -48,12 +48,12 @@ namespace Pfim
 
         public byte[] BottomRight(Stream str, TargaHeader header, PfimConfig config)
         {
-            return BottomLeft(str, header, config);
+            return Targa.FlipHorizontally(BottomLeft(str, header, config), header);
         }
 
         public byte[] TopRight(Stream str, TargaHeader header, PfimConfig config)
         {
-            return BottomLeft(str, header, config);
+            return Targa.FlipHorizontally(TopLeft(str, header, config), header);
         }
 
         /// <summary>Fills data starting from the top left</summary>
